@@ -1,123 +1,281 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AIRO Studio — Signature Website Portfolio</title>
 <meta name="description" content="AIRO Studio signature websites: OBRAR Madrid, Vision Dental, Aurelia Care Clinic and more. Premium websites with 24×7 AI support.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#17120d;background:#f7f1e7;line-height:1.6}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#17120d;color:#fff;padding:.7rem 1rem;z-index:99}
-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,5vw,4rem);background:rgba(247,241,231,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e4d8c4}
-.logo{font-family:Fraunces,serif;font-weight:900;font-size:1.6rem;color:inherit;text-decoration:none;letter-spacing:.02em}.logo span{display:block;font-family:Inter;font-size:.62rem;letter-spacing:.55em;color:#b46a2b}
-nav{display:flex;gap:2rem}nav a{color:inherit;text-decoration:none;font-weight:600}nav a:hover{color:#b46a2b}
-.btn{display:inline-block;background:#17120d;color:#f7f1e7;padding:1rem 1.7rem;border-radius:999px;text-decoration:none;font-weight:800;min-height:52px}.btn.small{padding:.7rem 1.2rem}.btn.ghost{background:transparent;color:#17120d;border:2px solid #17120d}.btn.light{background:#f7f1e7;color:#17120d}.btn:hover{transform:translateY(-2px)}
-.hero{padding:clamp(4rem,10vw,8rem) clamp(1rem,5vw,4rem) 4rem;background:radial-gradient(900px 500px at 85% 0,#f2c07866,transparent),radial-gradient(700px 500px at 0 100%,#0e6b5c22,transparent)}
-.eyebrow{text-transform:uppercase;letter-spacing:.35em;font-size:.72rem;font-weight:800;color:#b46a2b}
-h1,h2{font-family:Fraunces,serif;line-height:.98;margin:.4rem 0 1.2rem}h1{font-size:clamp(3rem,9vw,7.5rem);font-weight:900}h1 em{color:#b46a2b}h2{font-size:clamp(2.4rem,6vw,4.5rem)}
-.lede{max-width:42rem;font-size:1.2rem}.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:60rem;margin-top:3rem}.stats div{border-top:2px solid #17120d;padding-top:1rem}.stats strong{font-family:Fraunces,serif;font-size:2.2rem;display:block}.stats span{color:#6b5d4c}
-.section{padding:clamp(3.5rem,8vw,6rem) clamp(1rem,5vw,4rem)}.section.dark{background:#17120d;color:#f7f1e7}
-.filters{display:flex;flex-wrap:wrap;gap:.7rem;margin:2rem 0}.chip{border:2px solid #17120d;background:transparent;border-radius:999px;padding:.7rem 1.3rem;font-weight:800;cursor:pointer;min-height:48px}.chip.active{background:#17120d;color:#f7f1e7}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
-.card{background:#fffdf8;border:1px solid #e4d8c4;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px #17120d14}.card.hide{display:none}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#211910;background:#f6efe3;line-height:1.65;overflow-x:hidden}
+.skip{position:absolute;left:-999px;z-index:200}.skip:focus{left:1rem;top:1rem;background:#17120d;color:#fff;padding:.7rem 1rem;border-radius:999px}
+.loader{position:fixed;inset:0;z-index:300;background:#0d0a07;color:#e8c07a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;animation:loaderOut .5s ease .85s forwards}
+.loader span{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2.4rem,8vw,4.5rem);letter-spacing:.45em;text-indent:.45em}
+.loader small{letter-spacing:.7em;text-indent:.7em;font-size:.65rem;color:#c9a86a}
+@keyframes loaderOut{to{opacity:0;visibility:hidden}}
+.navwrap{position:fixed;top:.9rem;left:0;right:0;z-index:100;padding:0 clamp(.7rem,3vw,2rem)}
+.glassnav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem .8rem .65rem 1.4rem;border-radius:999px;background:rgba(20,14,9,.55);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,235,200,.28);box-shadow:0 18px 50px rgba(0,0,0,.35);color:#fff7e8}
+.logo{font-family:Fraunces,serif;font-weight:400;font-size:1.45rem;letter-spacing:.18em;color:inherit;text-decoration:none;line-height:1}.logo span{display:block;font-family:Inter;font-size:.55rem;letter-spacing:.62em;color:#e8c07a;margin-top:.2rem}
+nav{display:flex;gap:1.9rem}nav a{color:#fff7e8;text-decoration:none;font-weight:500;font-size:.95rem}nav a:hover{color:#e8c07a}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:#17120d;color:#fff7e8;padding:1rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:600;min-height:52px;border:1px solid rgba(255,235,200,.25);cursor:pointer;font:inherit}
+.btn i{font-style:normal;background:#fff7e8;color:#17120d;width:1.55rem;height:1.55rem;border-radius:50%;display:grid;place-items:center;font-size:.85rem}
+.btn.small{padding:.55rem .65rem .55rem 1.2rem;min-height:46px}.btn.gold{background:linear-gradient(135deg,#c98f3d,#e8c07a);color:#211910}.btn.glassbtn{background:rgba(255,247,232,.14);backdrop-filter:blur(12px);color:#fff7e8}
+.btn:hover{transform:translateY(-2px)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff7e8;overflow:hidden}
+.hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2000&auto=format&fit=crop') center/cover;will-change:transform}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,5,.55),rgba(13,9,5,.18) 38%,rgba(13,9,5,.78) 82%),linear-gradient(90deg,rgba(13,9,5,.72),transparent 65%)}
+.orbit{position:absolute;right:clamp(-4rem,4vw,5rem);top:16%;width:min(38vw,430px);opacity:.9;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(4deg)}}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1240px;margin:auto;padding:9rem clamp(1.1rem,5vw,4rem) 2.2rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.42em;font-size:.7rem;font-weight:700;color:#a96f24}.eyebrow.light{color:#e8c07a}
+h1,h2{font-family:Fraunces,serif;font-weight:300;line-height:1.02;margin:.5rem 0 1.2rem;letter-spacing:-.01em}
+h1{font-size:clamp(3rem,8.5vw,7rem)}h2{font-size:clamp(2.5rem,6vw,4.6rem)}h1 em,h2 em{font-style:italic;color:#e8c07a}
+.section h2 em{color:#a96f24}.dark h2 em,.contact h2 em{color:#e8c07a}
+.lede{max-width:40rem;font-size:1.16rem;color:#fff1da}.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin:2rem 0 2.6rem}
+.hero-strip{display:grid;grid-template-columns:1.15fr 1.3fr 1fr;gap:1rem}
+.glasscard{border-radius:26px;padding:1.35rem 1.5rem;background:rgba(24,17,11,.52);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,235,200,.3);color:#fff7e8;text-decoration:none;box-shadow:0 22px 55px rgba(0,0,0,.32)}
+.glasscard small{display:block;text-transform:uppercase;letter-spacing:.32em;font-size:.62rem;color:#e8c07a;font-weight:700;margin-bottom:.45rem}
+.glasscard strong{font-family:Fraunces,serif;font-weight:400;font-size:1.55rem;display:block;line-height:1.15}
+.glasscard span{color:#f3e4c8;font-size:.94rem}.glasscard.darkcta{background:rgba(10,7,4,.78)}
+.stats-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:center}.stats-mini strong{font-size:2rem}.stats-mini span{display:block;font-size:.8rem}
+a.glasscard:hover{transform:translateY(-3px)}
+.marquee{background:#17120d;color:#e8c07a;overflow:hidden;padding:.95rem 0;text-transform:uppercase;letter-spacing:.34em;font-size:.72rem;font-weight:700;white-space:nowrap}
+.marquee div{display:inline-block;animation:marq 30s linear infinite}@keyframes marq{to{transform:translateX(-50%)}}
+.section{padding:clamp(4rem,8vw,6.5rem) clamp(1.1rem,5vw,4rem);max-width:1340px;margin:auto}
+.section.dark,.section.contact{max-width:none;background:radial-gradient(900px 520px at 90% 0,rgba(201,143,61,.28),transparent),#17120d;color:#fff7e8}
+.section.dark>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.filters{display:flex;flex-wrap:wrap;gap:.7rem;margin:2rem 0}.chip{border:1.5px solid #211910;background:transparent;border-radius:999px;padding:.7rem 1.35rem;font-weight:600;cursor:pointer;min-height:48px;font:inherit}.chip.active{background:#17120d;color:#f6efe3}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem}
+.card{background:#fffdf8;border:1px solid #e7dbc5;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(33,25,16,.12)}.card.hide{display:none}
+.card.featured{grid-column:1/-1}.card.featured .shot{aspect-ratio:21/9}
 .shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;text-decoration:none}
-.shot iframe{position:absolute;inset:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0;pointer-events:none;background:#fff}
-.shot-veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0009)}
-.tag{position:absolute;left:1rem;bottom:1rem;color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
-.open{position:absolute;right:1rem;bottom:1rem;background:#f7f1e7;color:#17120d;padding:.55rem 1rem;border-radius:999px;font-weight:800}
-.card-body{padding:1.6rem}.kicker{text-transform:uppercase;letter-spacing:.25em;font-size:.7rem;font-weight:800;color:#b46a2b;margin:0}
-.card h3{font-family:Fraunces,serif;font-size:2rem;margin:.3rem 0}.live{font-weight:800;color:#0e6b5c;text-decoration:none;word-break:break-all}
-.note{color:#6b5d4c;max-width:44rem}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}.svc article{border:1px solid #ffffff33;border-radius:20px;padding:2rem}.svc span{color:#f2c078;font-weight:800}.svc h3{font-family:Fraunces,serif;font-size:1.8rem}
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}.steps li{border-top:2px solid #17120d;padding-top:1rem}.steps strong{display:block;font-family:Fraunces,serif;font-size:1.4rem;margin-bottom:.5rem}
-.cta{padding:clamp(4rem,9vw,7rem) clamp(1rem,5vw,4rem);background:linear-gradient(135deg,#0e6b5c,#17120d);color:#f7f1e7;text-align:center}.cta p{max-width:36rem;margin:0 auto 2rem}
-footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding:2rem clamp(1rem,5vw,4rem);color:#6b5d4c}footer a{color:inherit;font-weight:700}
+.shot iframe{position:absolute;inset:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0;pointer-events:none;background:#fff;transition:transform .8s ease}
+.card:hover .shot iframe{transform:scale(.53)}
+.shot-veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(0,0,0,.68))}
+.tag{position:absolute;left:1.1rem;bottom:1.1rem;color:#fff;font-weight:700;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.open{position:absolute;right:1.1rem;bottom:1rem;background:#fff7e8;color:#17120d;padding:.55rem 1.05rem;border-radius:999px;font-weight:700}
+.card-body{padding:1.7rem}.kicker{text-transform:uppercase;letter-spacing:.3em;font-size:.68rem;font-weight:700;color:#a96f24;margin:0}
+.card h3{font-family:Fraunces,serif;font-weight:400;font-size:2.1rem;margin:.35rem 0}.live{font-weight:700;color:#0e6b5c;text-decoration:none;word-break:break-all}
+.note{color:#6f604c;max-width:46rem;margin-top:2rem}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem}
+.svc article{position:relative;border:1px solid rgba(255,235,200,.24);background:rgba(255,247,232,.06);backdrop-filter:blur(14px);border-radius:28px;padding:2.1rem;overflow:hidden}
+.ghost{position:absolute;right:1rem;top:.2rem;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:5.2rem;color:rgba(232,192,122,.22);line-height:1}
+.svc .icon{color:#e8c07a;font-size:1.5rem}.svc h3{font-family:Fraunces,serif;font-weight:400;font-size:1.9rem;margin:.6rem 0}.svc em{color:#e8c07a}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:2.6rem}
+.steps li{position:relative;border:1px solid #e7dbc5;background:#fffdf8;border-radius:26px;padding:4.6rem 1.6rem 1.8rem;overflow:hidden}
+.steps .ghost{color:rgba(169,111,36,.18)}.steps strong{display:block;font-family:Fraunces,serif;font-weight:400;font-size:1.55rem;margin-bottom:.5rem}
+.contact-grid{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.contact-lede{color:#f3e4c8;max-width:30rem;font-size:1.1rem}
+.pills{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}.pills a{color:#fff7e8;text-decoration:none;border:1px solid rgba(255,235,200,.35);padding:.75rem 1.2rem;border-radius:999px;background:rgba(255,247,232,.07)}
+.form{display:grid;gap:1rem;background:rgba(255,247,232,.07);border:1px solid rgba(255,235,200,.28);backdrop-filter:blur(16px);border-radius:30px;padding:2rem}
+.form label{display:grid;gap:.4rem;font-size:.85rem;font-weight:600;letter-spacing:.04em}
+.form input,.form select,.form textarea{font:inherit;color:#fff7e8;background:rgba(10,7,4,.55);border:1px solid rgba(255,235,200,.32);border-radius:14px;padding:.9rem 1rem;min-height:52px;width:100%}
+.form select option{color:#17120d}
+.form ::placeholder{color:#c9b48d}.form-note{margin:0;color:#e8dcc2;font-size:.88rem}
+footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding:2.2rem clamp(1.1rem,5vw,4rem);color:#6f604c;background:#f6efe3}footer a{color:inherit;font-weight:700}
+.chat-fab{position:fixed;right:1.1rem;bottom:1.1rem;z-index:120;background:#17120d;color:#e8c07a;border:1px solid rgba(232,192,122,.55);border-radius:999px;padding:1rem 1.4rem;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 18px 45px rgba(0,0,0,.35);min-height:52px}
+.chat{position:fixed;right:1.1rem;bottom:5.2rem;z-index:121;width:min(380px,calc(100vw - 2.2rem));background:rgba(18,13,8,.94);backdrop-filter:blur(20px);color:#fff7e8;border:1px solid rgba(255,235,200,.32);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.3rem;border-bottom:1px solid rgba(255,235,200,.2)}
+.chat-head strong{font-family:Fraunces,serif;letter-spacing:.3em;color:#e8c07a}.chat-head small{display:block;color:#e8dcc2}
+.chat-head button{background:none;border:0;color:#fff7e8;font-size:1.6rem;cursor:pointer;min-width:44px;min-height:44px}
+.chat-body{max-height:300px;overflow:auto;padding:1.1rem;display:grid;gap:.7rem}
+.msg{max-width:88%;padding:.75rem 1rem;border-radius:18px;line-height:1.5;font-size:.95rem}.msg.bot{background:rgba(255,247,232,.1);border:1px solid rgba(255,235,200,.2)}.msg.user{justify-self:end;background:linear-gradient(135deg,#c98f3d,#e8c07a);color:#211910}
+.chat-quick{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1.1rem 1rem}.chat-quick button{background:transparent;color:#e8c07a;border:1px solid rgba(232,192,122,.55);border-radius:999px;padding:.55rem .95rem;cursor:pointer;font:inherit;font-size:.85rem;min-height:40px}
+.chat-form{display:flex;gap:.6rem;padding:0 1.1rem 1.1rem}.chat-form input{flex:1;font:inherit;color:#fff7e8;background:rgba(255,247,232,.08);border:1px solid rgba(255,235,200,.3);border-radius:999px;padding:.8rem 1.1rem;min-height:48px}
+.chat-form button{background:#e8c07a;color:#17120d;border:0;border-radius:50%;width:48px;height:48px;font-size:1.1rem;cursor:pointer}
 .sticky{display:none}
-.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}.reveal.in{opacity:1;transform:none}
-:focus-visible{outline:3px solid #b46a2b;outline-offset:3px}
-@media(max-width:900px){nav{display:none}.grid,.svc{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}.sticky{display:block;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;background:#17120d;color:#f7f1e7;text-align:center;padding:1rem;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 16px 40px #0005}body{padding-bottom:5rem}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}</style></head><body>
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid #c98f3d;outline-offset:3px}
+@media(max-width:980px){nav{display:none}.hero-strip{grid-template-columns:1fr}.orbit{opacity:.45}.grid,.svc,.contact-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.card.featured .shot{aspect-ratio:16/10}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.stats-mini{grid-template-columns:repeat(3,1fr);gap:.6rem}.hero-inner{padding-top:7.5rem}.sticky{display:block;position:fixed;left:1rem;right:6.2rem;bottom:1rem;z-index:110;background:linear-gradient(135deg,#c98f3d,#e8c07a);color:#211910;text-align:center;padding:1rem;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 16px 40px rgba(0,0,0,.35)}body{padding-bottom:5.2rem}.chat-fab{padding:1rem}.chat{bottom:5.4rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}.loader{display:none}.marquee div{animation:none}}
+
+</style></head><body>
+<div class="loader" id="loader" aria-hidden="true"><span>A I R O</span><small>STUDIO</small></div>
 <a class="skip" href="#work">Skip to work</a>
-<header><a class="logo" href="#">AIRO<span>STUDIO</span></a><nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a></nav><a class="btn small" href="mailto:officialstudio.airo@gmail.com?subject=Signature%20website%20enquiry">Start a project</a></header>
-<main>
-<section class="hero"><p class="eyebrow reveal">Signature websites · 24×7 AI support · AI UGC ads</p>
-<h1 class="reveal">We don't deliver<br>simple websites.<br><em>We deliver artwork.</em></h1>
-<p class="lede reveal">Premium, conversion-led websites for clinics, dental studios, hospitals and food brands — designed like art, built to book, sell and support customers around the clock.</p>
-<div class="hero-cta reveal"><a class="btn" href="#work">See the work ↓</a><a class="btn ghost" href="mailto:officialstudio.airo@gmail.com?subject=Signature%20website%20enquiry">officialstudio.airo@gmail.com</a></div>
-<div class="stats reveal"><div><strong>6</strong><span>live signature sites</span></div><div><strong>3</strong><span>countries</span></div><div><strong>24×7</strong><span>AI customer support</span></div><div><strong>100%</strong><span>mobile-first</span></div></div>
+<header class="navwrap"><div class="glassnav">
+<a class="logo" href="#top" aria-label="AIRO Studio home">AIRO<span>STUDIO</span></a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<a class="btn small" href="#contact">Start a project <i aria-hidden="true">↗</i></a>
+</div></header>
+<main id="top">
+<section class="hero">
+ <div class="hero-bg" id="heroBg" role="img" aria-label="Warm architectural building at sunset"></div>
+ <div class="hero-scrim"></div>
+ <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="#e8c07a" stroke-width="1" opacity=".65"/><circle cx="200" cy="200" r="104" fill="none" stroke="#f4d9a0" stroke-width="18" opacity=".9" stroke-dasharray="420 240" stroke-linecap="round"/><circle cx="338" cy="118" r="7" fill="#f4d9a0"/></svg>
+ <div class="hero-inner">
+  <p class="eyebrow light reveal">Design — Development — Digital Craft</p>
+  <h1 class="reveal">We don't deliver<br>simple websites.<br><em>We deliver artwork.</em></h1>
+  <p class="lede reveal">Premium, conversion-led websites for clinics, dental studios, hospitals and food brands — designed like art, built to book, sell and support customers around the clock.</p>
+  <div class="hero-cta reveal"><a class="btn gold" href="#work">See the work <i aria-hidden="true">↓</i></a><a class="btn glassbtn" href="#contact">Start with a demo concept</a></div>
+  <div class="hero-strip reveal">
+   <a class="glasscard featured-mini" href="https://obrar-3d-demo.vercel.app" target="_blank" rel="noopener"><small>Featured work</small><strong>OBRAR Madrid</strong><span>Milhojas slice, splitting in layers →</span></a>
+   <div class="glasscard stats-mini"><div><strong>6</strong><span>live signature sites</span></div><div><strong>3</strong><span>countries</span></div><div><strong>24×7</strong><span>AI support</span></div></div>
+   <a class="glasscard darkcta" href="#contact"><small>Demo first</small><strong>Bring your vision to life</strong><span>Fees after you love it →</span></a>
+  </div>
+ </div>
 </section>
-<section id="work" class="section"><p class="eyebrow">Selected work</p><h2>Live websites,<br>not mockups.</h2>
+<div class="marquee" aria-hidden="true"><div>Signature Websites ✦ 24×7 AI Support ✦ AI UGC Ads ✦ Scroll Experiences ✦ Demo First ✦ Signature Websites ✦ 24×7 AI Support ✦ AI UGC Ads ✦ Scroll Experiences ✦ Demo First ✦&nbsp;</div></div>
+
+<section id="work" class="section"><p class="eyebrow">Selected work —</p><h2>Live websites,<br><em>not mockups.</em></h2>
 <div class="filters" role="group" aria-label="Filter projects">
 <button class="chip active" data-filter="all" aria-pressed="true">All work</button>
-<button class="chip" data-filter="health" aria-pressed="false">Clinic & Dental</button>
-<button class="chip" data-filter="food" aria-pressed="false">Food & Retail</button></div>
+<button class="chip" data-filter="health" aria-pressed="false">Clinic &amp; Dental</button>
+<button class="chip" data-filter="food" aria-pressed="false">Food &amp; Retail</button></div>
 <div class="grid">
-<article class="card reveal" data-cat="food">
+<article class="card featured reveal" data-cat="food">
  <a class="shot" href="https://obrar-3d-demo.vercel.app" target="_blank" rel="noopener" aria-label="Open OBRAR Madrid live website" style="background:linear-gradient(135deg,#3a1d0d,#b46a2b 55%,#f2c078)">
   <iframe src="https://obrar-3d-demo.vercel.app" title="OBRAR Madrid live preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-  <span class="shot-veil"></span><span class="tag">Signature demo · Spanish</span><span class="open">Open live ↗</span>
+  <span class="shot-veil"></span><span class="tag">Featured · Signature demo · Spanish</span><span class="open">Open live ↗</span>
  </a>
- <div class="card-body"><p class="kicker">Food & Retail · Madrid, Spain</p><h3>OBRAR Madrid</h3><p>Real milhojas photography, a scroll experience where the slice separates into layers, catalogue, both locations, pre-orders and 24×7 AI support.</p>
+ <div class="card-body"><p class="kicker">Food &amp; Retail · Madrid, Spain</p><h3>OBRAR Madrid</h3><p>Real milhojas photography, a scroll experience where the slice separates into layers, catalogue, both locations, pre-orders and 24×7 AI support.</p>
  <a class="live" href="https://obrar-3d-demo.vercel.app" target="_blank" rel="noopener">obrar-3d-demo.vercel.app ↗</a></div>
 </article>
 <article class="card reveal" data-cat="health">
  <a class="shot" href="https://vision-dental-signature.vercel.app" target="_blank" rel="noopener" aria-label="Open Vision Dental live website" style="background:linear-gradient(135deg,#07182e,#14507e 55%,#7fc4e8)">
   <iframe src="https://vision-dental-signature.vercel.app" title="Vision Dental live preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-  <span class="shot-veil"></span><span class="tag">Signature demo · 24×7 AI</span><span class="open">Open live ↗</span>
- </a>
- <div class="card-body"><p class="kicker">Dental · West LA & Santa Monica, USA</p><h3>Vision Dental</h3><p>Dark editorial artwork for orthodontics, paediatrics and cosmetic dentistry — appointment requests and 24×7 AI patient support built in.</p>
+  <span class="shot-veil"></span><span class="tag">Signature demo · 24×7 AI</span><span class="open">Open live ↗</span></a>
+ <div class="card-body"><p class="kicker">Dental · West LA &amp; Santa Monica, USA</p><h3>Vision Dental</h3><p>Dark editorial artwork for orthodontics, paediatrics and cosmetic dentistry — appointment requests and 24×7 AI patient support built in.</p>
  <a class="live" href="https://vision-dental-signature.vercel.app" target="_blank" rel="noopener">vision-dental-signature.vercel.app ↗</a></div>
 </article>
 <article class="card reveal" data-cat="health">
  <a class="shot" href="https://aurelia-care-clinic.vercel.app" target="_blank" rel="noopener" aria-label="Open Aurelia Care Clinic live website" style="background:linear-gradient(135deg,#06231f,#0e6b5c 55%,#d9b86a)">
   <iframe src="https://aurelia-care-clinic.vercel.app" title="Aurelia Care Clinic live preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-  <span class="shot-veil"></span><span class="tag">Signature demo · 3D + AI</span><span class="open">Open live ↗</span>
- </a>
+  <span class="shot-veil"></span><span class="tag">Signature demo · 3D + AI</span><span class="open">Open live ↗</span></a>
  <div class="card-body"><p class="kicker">Clinic · Portfolio piece</p><h3>Aurelia Care Clinic</h3><p>$10,000-brief clinic artwork: guided booking quiz, doctor profiles, transparent pricing, 3D signature and an inbuilt AI assistant.</p>
  <a class="live" href="https://aurelia-care-clinic.vercel.app" target="_blank" rel="noopener">aurelia-care-clinic.vercel.app ↗</a></div>
 </article>
 <article class="card reveal" data-cat="health">
  <a class="shot" href="https://curopia.vercel.app" target="_blank" rel="noopener" aria-label="Open Curopia live website" style="background:linear-gradient(135deg,#101d42,#3157b7 55%,#9fc0ff)">
   <iframe src="https://curopia.vercel.app" title="Curopia live preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-  <span class="shot-veil"></span><span class="tag">Hospital concept</span><span class="open">Open live ↗</span>
- </a>
+  <span class="shot-veil"></span><span class="tag">Hospital concept</span><span class="open">Open live ↗</span></a>
  <div class="card-body"><p class="kicker">Hospital · West Bengal, India</p><h3>Curopia</h3><p>Hospital website concept with departments, doctors and patient-first information architecture for a regional healthcare brand.</p>
  <a class="live" href="https://curopia.vercel.app" target="_blank" rel="noopener">curopia.vercel.app ↗</a></div>
 </article>
 <article class="card reveal" data-cat="health">
  <a class="shot" href="https://persevia001.vercel.app" target="_blank" rel="noopener" aria-label="Open Persevia live website" style="background:linear-gradient(135deg,#1c1033,#5b3a9e 55%,#c4a8ff)">
   <iframe src="https://persevia001.vercel.app" title="Persevia live preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-  <span class="shot-veil"></span><span class="tag">Hospital concept</span><span class="open">Open live ↗</span>
- </a>
+  <span class="shot-veil"></span><span class="tag">Hospital concept</span><span class="open">Open live ↗</span></a>
  <div class="card-body"><p class="kicker">Hospital · West Bengal, India</p><h3>Persevia</h3><p>Clean hospital demo focused on trust, services discovery and easy patient enquiry paths.</p>
  <a class="live" href="https://persevia001.vercel.app" target="_blank" rel="noopener">persevia001.vercel.app ↗</a></div>
 </article>
 <article class="card reveal" data-cat="health">
  <a class="shot" href="https://aurelia-self-dental.vercel.app" target="_blank" rel="noopener" aria-label="Open Aurelia Dental live website" style="background:linear-gradient(135deg,#2b1408,#8a5a2b 55%,#f0d7a8)">
   <iframe src="https://aurelia-self-dental.vercel.app" title="Aurelia Dental live preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-  <span class="shot-veil"></span><span class="tag">Dental concept</span><span class="open">Open live ↗</span>
- </a>
+  <span class="shot-veil"></span><span class="tag">Dental concept</span><span class="open">Open live ↗</span></a>
  <div class="card-body"><p class="kicker">Dental · Smile studio</p><h3>Aurelia Dental</h3><p>“The Art of Your Smile” — elegant dental studio site with treatments, smile stories and booking-led design.</p>
  <a class="live" href="https://aurelia-self-dental.vercel.app" target="_blank" rel="noopener">aurelia-self-dental.vercel.app ↗</a></div>
 </article></div>
 <p class="note">Demo concepts are labelled as such on each site. Client photography and details are customised with permission before production launch.</p></section>
-<section id="services" class="section dark"><p class="eyebrow">What we build</p><h2>Three ways we<br>grow your brand.</h2>
-<div class="svc"><article class="reveal"><span>01</span><h3>Signature Websites</h3><p>Editorial, award-level design with real photography, scroll storytelling, booking and pre-order flows — inspected by you on GitHub before launch.</p></article>
-<article class="reveal"><span>02</span><h3>24×7 AI Support</h3><p>An assistant on your site answering hours, locations, services and booking questions day and night, with human escalation when it matters.</p></article>
-<article class="reveal"><span>03</span><h3>AI UGC Ads</h3><p>Scroll-stopping AI UGC ad creative for growing brands — fashion, beauty, lifestyle and food.</p></article></div></section>
-<section id="process" class="section"><p class="eyebrow">Process</p><h2>Demo first.<br>Fees after you love it.</h2>
-<ol class="steps"><li class="reveal"><strong>01 Research</strong><span>We study your brand, reviews, competitors and customers.</span></li>
-<li class="reveal"><strong>02 Demo artwork</strong><span>You see a real signature concept for your business — before paying.</span></li>
-<li class="reveal"><strong>03 Customise</strong><span>Design, pages, photography, booking and AI support to your choice.</span></li>
-<li class="reveal"><strong>04 Launch & grow</strong><span>Deploy, mobile-test, then discuss fees transparently.</span></li></ol></section>
-<section class="cta"><h2>Your business<br>deserves artwork.</h2><p>Tell us about your clinic, studio, shop or brand — we'll show you what's possible.</p>
-<a class="btn light" href="mailto:officialstudio.airo@gmail.com?subject=Signature%20website%20enquiry">Start with a free demo concept →</a></section>
+
+<section id="services" class="section dark"><p class="eyebrow light">What we do</p><h2>Services &amp;<br><em>investment in growth.</em></h2>
+<div class="svc">
+<article class="reveal"><b class="ghost">01</b><span class="icon" aria-hidden="true">✦</span><h3>Signature Websites</h3><p>Editorial, award-level design with real photography, scroll storytelling, booking and pre-order flows — inspected by you on GitHub before launch.</p><em>Demo first — fees after you love it</em></article>
+<article class="reveal"><b class="ghost">02</b><span class="icon" aria-hidden="true">◉</span><h3>24×7 AI Support</h3><p>An assistant on your site answering hours, locations, services and booking questions day and night, with human escalation when it matters. Try MYRA, bottom right.</p><em>Always on, never sleeping</em></article>
+<article class="reveal"><b class="ghost">03</b><span class="icon" aria-hidden="true">▶</span><h3>AI UGC Ads</h3><p>Scroll-stopping AI UGC ad creative for growing brands — fashion, beauty, lifestyle and food.</p><em>Built for global brands</em></article>
+</div></section>
+
+<section id="process" class="section"><p class="eyebrow">Process —</p><h2>Demo first.<br><em>Fees after you love it.</em></h2>
+<ol class="steps">
+<li class="reveal"><b class="ghost">01</b><strong>Research</strong><span>We study your brand, reviews, competitors and customers.</span></li>
+<li class="reveal"><b class="ghost">02</b><strong>Demo artwork</strong><span>You see a real signature concept for your business — before paying.</span></li>
+<li class="reveal"><b class="ghost">03</b><strong>Customise</strong><span>Design, pages, photography, booking and AI support to your choice.</span></li>
+<li class="reveal"><b class="ghost">04</b><strong>Launch &amp; grow</strong><span>Deploy, mobile-test, then discuss fees transparently.</span></li>
+</ol></section>
+
+<section id="contact" class="section contact">
+ <div class="contact-grid">
+  <div class="reveal"><p class="eyebrow light">Start a project —</p><h2>Your business<br><em>deserves artwork.</em></h2>
+  <p class="contact-lede">Tell us about your clinic, studio, shop or brand. We reply within 24 hours — usually with first ideas, not a sales script.</p>
+  <div class="pills"><a href="mailto:officialstudio.airo@gmail.com">✉ officialstudio.airo@gmail.com</a><a href="https://www.instagram.com/airo.studiooo" target="_blank" rel="noopener">◎ @airo.studiooo</a></div></div>
+  <form id="enquiry" class="form reveal" novalidate>
+   <label>Your name<input name="name" required autocomplete="name" placeholder="Dr. / Owner name"></label>
+   <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@business.com"></label>
+   <label>Business &amp; city<input name="business" required placeholder="Clinic / shop, city"></label>
+   <label>What do you need?<select name="service"><option>Signature website</option><option>Website + 24×7 AI support</option><option>AI UGC ads</option><option>All of it</option></select></label>
+   <label>Project details<textarea name="details" rows="4" placeholder="Current website / Instagram, goals, timeline…"></textarea></label>
+   <button class="btn gold" type="submit">Request my demo concept <i aria-hidden="true">↗</i></button>
+   <p class="form-note" id="formNote" role="status">Demo form — submitting opens your email app, pre-filled. Nothing is stored here.</p>
+  </form>
+ </div>
+</section>
 </main>
 <footer><span>AIRO Studio</span><span>Signature websites · AI UGC ads</span><a href="mailto:officialstudio.airo@gmail.com">officialstudio.airo@gmail.com</a></footer>
-<a class="sticky" href="mailto:officialstudio.airo@gmail.com?subject=Signature%20website%20enquiry">Start a project</a>
-<script>document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+
+<button class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false">✦ Chat with MYRA</button>
+<div class="chat" id="chat" role="dialog" aria-modal="false" aria-label="MYRA, AIRO Studio assistant" hidden>
+ <div class="chat-head"><div><strong>MYRA</strong><small>AIRO Studio assistant · 24×7</small></div><button id="chatClose" aria-label="Close chat">×</button></div>
+ <div class="chat-body" id="chatBody" aria-live="polite"></div>
+ <div class="chat-quick">
+  <button data-q="services">Our services</button><button data-q="pricing">Pricing</button><button data-q="demo">Free demo?</button><button data-q="human">Talk to human</button>
+ </div>
+ <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask about websites, AI support…" aria-label="Message MYRA" autocomplete="off"><button aria-label="Send">↗</button></form>
+</div>
+<a class="sticky" href="#contact">Start a project</a>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Loader
+const loader=document.getElementById('loader');
+if(loader){ if(reduced) loader.remove(); else setTimeout(()=>loader.remove(),1450); }
+// Filters
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
  document.querySelectorAll('.chip').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});
  c.classList.add('active');c.setAttribute('aria-pressed','true');
  const f=c.dataset.filter;
  document.querySelectorAll('.card').forEach(card=>card.classList.toggle('hide',f!=='all'&&card.dataset.cat!==f));
 }));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script></body></html>
+// Reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Hero parallax
+const bg=document.getElementById('heroBg');
+if(bg&&!reduced){
+ let ticking=false;
+ addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{
+   const y=Math.min(scrollY,innerHeight); bg.style.transform=`translateY(${y*.22}px) scale(1.02)`; ticking=false;
+ });}},{passive:true});
+}
+// Enquiry form (demo: opens pre-filled email)
+const form=document.getElementById('enquiry');
+if(form) form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=new FormData(form), note=document.getElementById('formNote');
+ if(!d.get('name')||!d.get('email')||!d.get('business')){ note.textContent='Please add your name, email and business so we can reply properly.'; return; }
+ const subject=encodeURIComponent('Signature website enquiry — '+d.get('business'));
+ const body=encodeURIComponent(`Hi AIRO Studio,\n\nName: ${d.get('name')}\nEmail: ${d.get('email')}\nBusiness: ${d.get('business')}\nNeed: ${d.get('service')}\n\nDetails:\n${d.get('details')||''}\n`);
+ note.textContent='Opening your email app, pre-filled — just press send. We reply within 24 hours.';
+ location.href=`mailto:officialstudio.airo@gmail.com?subject=${subject}&body=${body}`;
+});
+// MYRA chat (rule-based demo)
+const fab=document.getElementById('chatFab'), chat=document.getElementById('chat'),
+      body=document.getElementById('chatBody'), input=document.getElementById('chatInput');
+const answers={
+ services:"We build signature websites, 24×7 AI customer support like me, and AI UGC ads for growing brands. Scroll to Selected Work to see 6 live sites ✦",
+ pricing:"We work demo-first: you see a real concept for your business, customise it with us, and only then discuss fees transparently. No blind quotes.",
+ demo:"Yes — that's our model. Tell us about your business in the form below and we'll prepare a demo concept before any payment discussion.",
+ human:"Of course. Email officialstudio.airo@gmail.com or message @airo.studiooo on Instagram — a human replies within 24 hours.",
+ website:"Our websites are artwork, not templates: real photography, scroll storytelling, booking/pre-order flows and AI support. OBRAR Madrid and Vision Dental are great examples above.",
+ ai:"I can answer hours, locations, services and booking questions for your customers 24×7, with human escalation when it matters.",
+ ugc:"AI UGC ads are our other pillar — scroll-stopping creative for fashion, beauty, lifestyle and food brands.",
+ hello:"Hello ✦ I'm MYRA, AIRO Studio's assistant. Ask me about services, pricing or the free demo concept.",
+ fallback:"I can help with services, pricing, the demo concept, websites, AI support or AI UGC ads. For anything else, tap Talk to human."
+};
+function addMsg(text,who){ const m=document.createElement('div'); m.className='msg '+who; m.textContent=text; body.appendChild(m); body.scrollTop=body.scrollHeight; }
+function reply(q){
+ const t=q.toLowerCase();
+ const key=/price|pricing|cost|fee/.test(t)?'pricing':/demo|free/.test(t)?'demo':/human|person|call|email|contact/.test(t)?'human':/ugc|ad/.test(t)?'ugc':/ai|support|chat|assistant/.test(t)?'ai':/website|site|web/.test(t)?'website':/service|offer|do you/.test(t)?'services':/^(hi|hello|hey)\b/.test(t)?'hello':'fallback';
+ setTimeout(()=>addMsg(answers[key],'bot'),reduced?0:350);
+}
+let greeted=false;
+function toggleChat(open){
+ chat.hidden=!open; fab.setAttribute('aria-expanded',String(open));
+ if(open&&!greeted){ greeted=true; addMsg(answers.hello,'bot'); }
+ if(open) input.focus();
+}
+fab.addEventListener('click',()=>toggleChat(chat.hidden));
+document.getElementById('chatClose').addEventListener('click',()=>toggleChat(false));
+document.querySelectorAll('.chat-quick button').forEach(b=>b.addEventListener('click',()=>{ addMsg(b.textContent,'user'); reply(b.dataset.q); }));
+document.getElementById('chatForm').addEventListener('submit',e=>{
+ e.preventDefault(); const v=input.value.trim(); if(!v)return;
+ addMsg(v,'user'); input.value=''; reply(v);
+});
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!chat.hidden) toggleChat(false); });
+
+</script></body></html>
